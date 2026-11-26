@@ -85,11 +85,10 @@ footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 <header class="header">
   <h1>Belajar STEM dengan Coding, AI, dan Webcam</h1>
-  <p class="subtitle">Catatan Pelatihan untuk Guru</p>
+  <p class="subtitle">Catatan Workshop AI</p>
   <p class="author">
-    <strong>Janto V. Sulungbudi</strong>
+    <strong>Pemateri: Janto V. Sulungbudi</strong>
     Dosen Fisika, Universitas Katolik Parahyangan<br>
-    <a href="mailto:janto@unpar.ac.id">janto@unpar.ac.id</a>
   </p>
   <button class="btn" type="button" onclick="window.print()">Cetak / simpan PDF</button>
 </header>
@@ -309,7 +308,6 @@ Semua teks dan komentar kode dalam bahasa Indonesia.</pre>
       <tbody>
         <tr><th scope="row">Periksa kebenaran</th><td>AI bisa salah rumus, satuan, atau konsep dengan nada sangat yakin. Uji web-app dengan soal yang jawabannya sudah diketahui.</td></tr>
         <tr><th scope="row">Lindungi data siswa</th><td>Jangan tempelkan nama, nilai, atau data pribadi siswa ke AI. Gunakan data contoh.</td></tr>
-        <tr><th scope="row">Jujur soal AI</th><td>Cantumkan "dibuat dengan bantuan AI" pada aplikasi; ini juga contoh baik bagi siswa.</td></tr>
         <tr><th scope="row">Siapkan cadangan</th><td>Jika DeepSeek sibuk, gunakan ChatGPT, Claude, atau Gemini dengan prompt yang sama.</td></tr>
       </tbody>
     </table>
@@ -319,58 +317,7 @@ Semua teks dan komentar kode dalam bahasa Indonesia.</pre>
 <!-- ============ SESI 4 ============ -->
 <section id="sesi4">
   <span class="session">Sesi 4</span>
-  <h2>Pelacak gerak dengan webcam</h2>
-
-  <h3>Bagaimana komputer "melihat" gerak</h3>
-  <ol class="steps">
-    <li><strong>Kamera</strong> merekam video, yaitu deretan gambar diam (±30 gambar per detik).</li>
-    <li>Setiap gambar tersusun dari <strong>piksel</strong>; tiap piksel punya nilai merah, hijau, biru (0–255).</li>
-    <li>Pengguna <strong>mengklik benda</strong> untuk menentukan warna target.</li>
-    <li>Program mencari semua piksel yang warnanya mirip target, lalu menghitung <strong>titik pusatnya</strong>.</li>
-    <li>Posisi titik pusat dicatat bersama waktunya, sehingga diperoleh <strong>data posisi terhadap waktu</strong>.</li>
-  </ol>
-  <p>Titik pusat adalah rata-rata posisi seluruh <em>N</em> piksel yang cocok, konsep yang sama dengan pusat massa:</p>
-  <p class="math"><em>x</em> = Σ<em>x</em><sub>i</sub> / <em>N</em>,&nbsp;&nbsp;&nbsp; <em>y</em> = Σ<em>y</em><sub>i</sub> / <em>N</em></p>
-
-  <h3>Membangun pelacak dengan prompt bertahap</h3>
-  <p>Jangan meminta semuanya dalam satu prompt. Bangun bertahap dan uji setiap tahap.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Tahap</th><th>Contoh prompt</th></tr></thead>
-      <tbody>
-        <tr><td>1. Tampilkan webcam</td><td><em>"Buat halaman HTML yang menampilkan video webcam di sebuah canvas."</em></td></tr>
-        <tr><td>2. Lacak warna</td><td><em>"Saat saya klik benda, simpan warnanya dan tandai posisi benda itu."</em></td></tr>
-        <tr><td>3. Rekam data</td><td><em>"Tambah tombol Rekam: catat waktu dan posisi, tampilkan grafik y terhadap t."</em></td></tr>
-        <tr><td>4. Kalibrasi</td><td><em>"Ubah piksel ke meter: klik dua ujung penggaris lalu masukkan panjangnya."</em></td></tr>
-        <tr><td>5. Analisis</td><td><em>"Hitung percepatan dengan fit kuadratik dan sediakan unduhan CSV."</em></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="note warn"><strong>Kamera butuh HTTPS</strong>Browser hanya mengizinkan akses kamera di alamat aman. Jika kamera tidak mau menyala saat file dibuka langsung dari komputer, unggah dulu ke GitHub Pages lalu buka dari alamat <code>https://username.github.io/...</code>.</div>
-
-  <h3>Eksperimen: mengukur percepatan gerak jatuh</h3>
-  <p><strong>Persiapan:</strong></p>
-  <ul class="list">
-    <li>Kamera diam (tripod atau tumpukan buku), menghadap tegak lurus bidang gerak.</li>
-    <li>Latar polos dan pencahayaan terang serta merata.</li>
-    <li>Bola berwarna mencolok (merah, hijau neon, atau biru).</li>
-    <li>Penggaris 30 cm di bidang gerak untuk kalibrasi.</li>
-  </ul>
-  <p><strong>Langkah:</strong> pilih warna bola, kalibrasi dengan penggaris, tekan Rekam, jatuhkan bola dari ±1 m, lalu tekan Stop.</p>
-  <p><strong>Analisis:</strong> grafik <em>y</em>(<em>t</em>) berbentuk parabola. Dengan fit kuadratik</p>
-  <p class="math"><em>y</em> = <em>a</em> + <em>bt</em> + <em>ct</em><sup>2</sup> &nbsp;⇒&nbsp; percepatan = 2<em>c</em></p>
-  <p>Hasilnya mendekati −9,8 m/s², tetapi hampir tidak pernah tepat. <strong>Diskusikan dengan siswa: mengapa?</strong> Inilah momen sains yang sesungguhnya. Sebagai gambaran, bola yang jatuh 1 m hanya butuh ±0,45 s, sehingga pada 30 fps hanya terekam ±14 titik data.</p>
-
-  <h3>Batasan yang perlu dipahami</h3>
-  <ul class="list">
-    <li><strong>Frame rate ±30 fps:</strong> gerak cepat menjadi kabur dan titik data sedikit.</li>
-    <li><strong>Pencahayaan</strong> mengubah warna benda yang terlihat kamera.</li>
-    <li><strong>Perspektif:</strong> benda harus bergerak sejajar bidang kamera; benda yang mendekat/menjauh membuat kalibrasi tidak berlaku.</li>
-    <li><strong>Ketelitian kalibrasi</strong> menentukan ketelitian hasil.</li>
-  </ul>
-  <p>Batasan ini bukan kelemahan yang perlu disembunyikan, melainkan bahan diskusi tentang ketidakpastian pengukuran.</p>
-
-  <h3>Ide eksperimen lanjutan</h3>
+  <h3>Ide eksperimen</h3>
   <div class="cards">
     <div class="card"><strong>Fisika</strong>Periode bandul, lintasan parabola, GLB/GLBB troli di bidang miring, osilasi pegas dan redamannya.</div>
     <div class="card"><strong>Kimia</strong>Perubahan warna larutan pada titrasi atau laju reaksi.</div>
@@ -384,17 +331,9 @@ Semua teks dan komentar kode dalam bahasa Indonesia.</pre>
   <h2>Contoh web-app</h2>
   <p>Dua contoh web-app berikut dibuat dengan bantuan AI dan dapat dibuka, dipelajari, serta dimodifikasi:</p>
   <div class="cards">
-    <a class="card" href="https://sulungbudi.github.io/Medan/tracker.html"><strong>Pelacak Gerak</strong>Lacak benda berwarna dengan webcam, kalibrasi, rekam, grafik, fit kuadratik, unduh CSV.</a>
-    <a class="card" href="https://sulungbudi.github.io/Medan/fungsi.html"><strong>Grafik Fungsi Interaktif</strong>Linear, kuadrat, sinus, eksponen, logaritma, ReLU, dan fungsi bebas dengan parameter yang dapat digeser.</a>
+       <a class="card" href="https://sulungbudi.github.io/Medan/fungsi.html"><strong>Grafik Fungsi Interaktif</strong>Linear, kuadrat, sinus, eksponen, logaritma, ReLU, dan fungsi bebas dengan parameter yang dapat digeser.</a>
   </div>
 
-  <h3>Catatan tentang Grafik Fungsi Interaktif</h3>
-  <ul class="list">
-    <li>Tombol <strong>▶</strong> pada tiap parameter menganimasikan parameter tersebut.</li>
-    <li><strong>Simpan sebagai pembanding</strong> menampilkan grafik sebelumnya sebagai garis putus-putus.</li>
-    <li>Pada <strong>fungsi bebas</strong>, gunakan tanda <code>*</code> untuk perkalian dan <code>^</code> untuk pangkat. Tersedia <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>sqrt</code>, <code>abs</code>, <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>max</code>, <code>min</code>, <code>pi</code>, dan <code>ReLU</code>. Boleh ditulis dengan awalan, misalnya <code>y = ReLU(x)</code>.</li>
-    <li><strong>ReLU</strong>(<em>z</em>) = max(0; <em>z</em>) adalah fungsi aktivasi pada jaringan saraf tiruan. Coba <code>ReLU(a*x + b) - ReLU(c*x + d)</code>: beberapa ReLU yang dijumlahkan dapat membentuk kurva yang rumit dari potongan garis lurus, prinsip yang dipakai AI.</li>
-  </ul>
 </section>
 
 <!-- ============ ISTILAH ============ -->
@@ -408,12 +347,6 @@ Semua teks dan komentar kode dalam bahasa Indonesia.</pre>
     <dt>GitHub Pages</dt><dd>Layanan GitHub untuk menayangkan isi repositori sebagai website.</dd>
     <dt>HTTPS</dt><dd>Protokol web yang aman; wajib agar browser mengizinkan akses kamera.</dd>
     <dt>Prompt</dt><dd>Instruksi atau pertanyaan yang diberikan kepada AI.</dd>
-    <dt>Piksel</dt><dd>Titik terkecil penyusun gambar digital, masing-masing dengan nilai warna RGB.</dd>
-    <dt>fps (frame per second)</dt><dd>Jumlah gambar yang direkam kamera setiap detik.</dd>
-    <dt>Kalibrasi</dt><dd>Menghubungkan satuan alat ukur (piksel) dengan satuan fisika (meter).</dd>
-    <dt>Fit kuadratik</dt><dd>Mencari persamaan parabola yang paling cocok dengan data.</dd>
-    <dt>CSV</dt><dd>Format tabel teks sederhana yang bisa dibuka di Excel, Google Sheets, atau Python.</dd>
-    <dt>ReLU</dt><dd>Rectified Linear Unit, max(0; <em>z</em>): fungsi aktivasi yang banyak dipakai di jaringan saraf tiruan.</dd>
   </dl>
 </section>
 
@@ -425,15 +358,12 @@ Semua teks dan komentar kode dalam bahasa Indonesia.</pre>
     <ol class="steps">
       <li>Buat satu web-app untuk mata pelajaran Anda dengan bantuan AI.</li>
       <li>Unggah ke <code>username.github.io</code> dan tambahkan tautannya di beranda.</li>
-      <li>Bagikan link-nya di grup pelatihan, lalu coba web-app buatan rekan lain.</li>
     </ol>
   </div>
-  <p>Pertanyaan dan diskusi lanjutan dapat dikirim ke <a href="mailto:janto@unpar.ac.id">janto@unpar.ac.id</a>.</p>
-  <h3><a href="https://docs.google.com/presentation/d/1-ynMCAlsgsh70PoD2XqGevcTPB9a5LhT/edit?usp=sharing&amp;ouid=100893947069228302118&amp;rtpof=true&amp;sd=true">Materi Presentasi</a></h3>
 </section>
 
 <footer>
-  Janto V. Sulungbudi · Fisika Universitas Katolik Parahyangan · <a href="mailto:janto@unpar.ac.id">janto@unpar.ac.id</a>
+  Xhan Yohanes W. Sinaga · SMK Grafika Bina Media Medan · <a href="mailto:janto@unpar.ac.id">xhan.sga@gmail.com</a>
 </footer>
 
 </main>
