@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Pelatihan STEM</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --soft:#eef3f4; --text:#1d2428; --muted:#5a6870;
+  --line:#d9e0e3; --accent:#0b6b7a; --accent-soft:#dff0f2; --warn:#8a4b00; --warn-soft:#fff2dc;
+  --code-bg:#14232a; --code-text:#e6f1f3;
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181c; --surface:#172228; --soft:#1c2a31; --text:#e5eef0; --muted:#9db0b7;
+    --line:#2a3b43; --accent:#5ec2d1; --accent-soft:#1a3a41; --warn:#f2c27a; --warn-soft:#3a2d17;
+    --code-bg:#0b1317; --code-text:#d6e8ec;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;font-size:17px}
+main{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 14px}
+h3{font-size:1.2rem;margin:34px 0 10px}
+p{margin:0 0 14px}
+code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:1px 6px;border-radius:4px}
+.header{padding-bottom:22px;border-bottom:2px solid var(--accent);margin-bottom:26px}
+.subtitle{color:var(--muted);font-size:1.1rem;margin:0 0 14px}
+.author{margin:0}
+.author strong{display:block}
+.btn{margin-top:16px;font:inherit;font-size:.95rem;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06171b}}
+.toc{background:var(--soft);border-radius:10px;padding:18px 24px;margin-bottom:10px}
+.toc h2{font-size:1.15rem;margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px}
+.toc li{margin:3px 0}
+section{margin-top:48px}
+.session{display:block;color:var(--accent);font-weight:600;font-size:.95rem;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card strong{display:block;color:var(--accent);margin-bottom:2px}
+a.card{text-decoration:none;color:var(--text);display:block}
+a.card:hover{border-color:var(--accent)}
+.note{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:6px;padding:12px 16px;margin:18px 0}
+.note strong:first-child{display:block;color:var(--accent)}
+.warn{background:var(--warn-soft);border-left-color:var(--warn)}
+.warn strong:first-child{color:var(--warn)}
+.cycle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;padding:0;list-style:none}
+.cycle li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}
+.cycle li+li::before{content:"→";color:var(--accent);margin-right:8px;font-weight:400}
+.cycle li:last-child::after{content:" ↺";color:var(--accent)}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.footnote{font-size:.88rem;color:var(--muted)}
+.code{position:relative;margin:14px 0}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-text);padding:16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:.88rem;line-height:1.55}
+.copy{position:absolute;top:8px;right:8px;font:inherit;font-size:.8rem;background:#2b4650;color:#fff;border:0;border-radius:5px;padding:4px 10px;cursor:pointer}
+ol.steps,ul.list{padding-left:24px}
+ol.steps li,ul.list li{margin:5px 0}
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:2px 0 0;color:var(--muted)}
+.math{font-style:italic;margin:10px 0 14px;padding-left:16px}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .btn,.copy,.toc{display:none}
+  section{break-inside:auto}
+  .code pre{white-space:pre-wrap}
+  a{color:#000}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="header">
+  <h1>Belajar STEM dengan Coding, AI, dan Webcam</h1>
+  <p class="subtitle">Catatan Pelatihan untuk Guru</p>
+  <p class="author">
+    <strong>Janto V. Sulungbudi</strong>
+    Dosen Fisika, Universitas Katolik Parahyangan<br>
+    <a href="mailto:janto@unpar.ac.id">janto@unpar.ac.id</a>
+  </p>
+  <button class="btn" type="button" onclick="window.print()">Cetak / simpan PDF</button>
+</header>
+
+<nav class="toc" aria-label="Daftar isi">
+  <h2>Daftar isi</h2>
+  <ol>
+    <li><a href="#tujuan">Tujuan pelatihan</a></li>
+    <li><a href="#sesi1">Sesi 1 – STEM dan belajar proses dengan cepat</a></li>
+    <li><a href="#sesi2">Sesi 2 – Akun GitHub dan website pertama</a></li>
+    <li><a href="#sesi3">Sesi 3 – Web-app dengan bantuan AI</a></li>
+    <li><a href="#sesi4">Sesi 4 – Pelacak gerak dengan webcam</a></li>
+    <li><a href="#contoh">Contoh web-app</a></li>
+    <li><a href="#istilah">Daftar istilah</a></li>
+    <li><a href="#penutup">Tindak lanjut</a></li>
+  </ol>
+</nav>
+
+<!-- ============ PEMBUKA ============ -->
+<section id="tujuan">
+  <span class="session">Pembuka</span>
+  <h2>Tujuan pelatihan</h2>
+  <p>Pelatihan ini mengajak guru <strong>mengalami sendiri</strong> cara belajar STEM sebagai proses: merancang, membuat, menguji, dan memperbaiki. Alatnya adalah coding dengan bantuan AI dan pengukuran nyata dengan webcam.</p>
+  <p>Di akhir pelatihan, setiap guru memiliki:</p>
+  <div class="cards">
+    <div class="card"><strong>Akun GitHub aktif</strong>Terdaftar dengan Gmail masing-masing.</div>
+    <div class="card"><strong>Website pribadi</strong>Online di alamat <code>username.github.io</code>.</div>
+    <div class="card"><strong>Web-app buatan sendiri</strong>Dibangun bersama AI, siap dipakai di kelas.</div>
+  </div>
+</section>
+
+<!-- ============ SESI 1 ============ -->
+<section id="sesi1">
+  <span class="session">Sesi 1</span>
+  <h2>STEM dan belajar proses dengan cepat</h2>
+
+  <h3>STEM adalah proses, bukan kumpulan fakta</h3>
+  <p>Ilmuwan dan insinyur bekerja dalam siklus yang terus diulang:</p>
+  <ol class="cycle">
+    <li>Bertanya</li><li>Memodelkan</li><li>Membuat / mengukur</li><li>Menguji</li><li>Memperbaiki</li>
+  </ol>
+  <p>Di kelas, siswa sering hanya menerima <em>hasil akhir</em> siklus ini (rumus jadi), tanpa menjalani siklusnya. Dalam pendekatan proses, kesalahan bukan kegagalan, melainkan <strong>data</strong> untuk memperbaiki model.</p>
+
+  <h3>Feedback cepat berarti belajar lebih cepat</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Lab konvensional</th><th>Dengan coding</th></tr></thead>
+      <tbody>
+        <tr><td>Waktu satu siklus</td><td>Lama: siapkan alat, ukur, olah data manual</td><td>Detik: ubah satu baris, hasil langsung tampil</td></tr>
+        <tr><td>Siklus per pertemuan*</td><td>±1 kali</td><td>puluhan kali</td></tr>
+        <tr><td>Biaya mencoba "bagaimana jika...?"</td><td>Mahal (alat, bahan, waktu)</td><td>Hampir nol</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="footnote">*Angka ilustratif untuk menggambarkan besarnya perbedaan, bukan hasil penelitian.</p>
+  <div class="note"><strong>Pesan kunci</strong>Siklus yang pendek membuat siswa berani menebak dan mencoba. Feedback yang cepat mengubah siswa dari penonton menjadi peneliti.</div>
+
+  <h3>Dua jenis feedback</h3>
+  <div class="cards">
+    <div class="card"><strong>Feedback dari kode</strong>Program berjalan atau error; hasil tampil seketika. Melatih berpikir logis, tetapi hanya menguji logika program.</div>
+    <div class="card"><strong>Feedback dari alam</strong>Data cocok dengan model atau tidak. Inilah inti sains. Lebih lambat, tetapi menentukan kebenaran.</div>
+  </div>
+  <p>Simulasi saja berisiko membuat siswa percaya pada model yang salah karena tampilannya meyakinkan. Karena itu pelatihan ini menggabungkan keduanya: <strong>kode yang mengukur alam</strong> (Sesi 4).</p>
+
+  <h3>Relevansi dengan kelas saat ini</h3>
+  <ul class="list">
+    <li><strong>Kurikulum Merdeka:</strong> pembelajaran mendalam berbasis proyek dan pengalaman nyata.</li>
+    <li><strong>Projek P5:</strong> menghasilkan produk nyata secara kolaboratif.</li>
+    <li><strong>Mapel Koding dan Kecerdasan Artifisial:</strong> literasi coding dan AI yang kini masuk ke sekolah.</li>
+    <li><strong>Lintas mata pelajaran:</strong> Fisika, Kimia, Biologi, Matematika, bahkan mapel non-sains.</li>
+  </ul>
+</section>
+
+<!-- ============ SESI 2 ============ -->
+<section id="sesi2">
+  <span class="session">Sesi 2</span>
+  <h2>Akun GitHub dan website pertama</h2>
+
+  <h3>Konsep dasar</h3>
+  <div class="cards">
+    <div class="card"><strong>Repositori</strong>Folder online untuk menyimpan kode beserta riwayat perubahannya.</div>
+    <div class="card"><strong>GitHub Pages</strong>Hosting website gratis, langsung dari repositori.</div>
+    <div class="card"><strong>HTTPS otomatis</strong>Alamat aman; syarat agar browser mengizinkan akses webcam.</div>
+  </div>
+  <p>Alamat website setiap guru berbentuk <code>https://username.github.io</code>.</p>
+
+  <h3>Langkah 1: mendaftar GitHub dengan Gmail</h3>
+  <ol class="steps">
+    <li>Buka <code>github.com/signup</code>.</li>
+    <li>Masukkan alamat <strong>Gmail</strong> Anda.</li>
+    <li>Buat <strong>password</strong> yang kuat.</li>
+    <li>Pilih <strong>username</strong>: huruf kecil, tanpa spasi, singkat, dan profesional (misalnya <code>sarifisika</code>).</li>
+    <li>Selesaikan puzzle verifikasi.</li>
+    <li>Masukkan <strong>kode</strong> yang dikirim ke Gmail. Jika diminta memilih paket, pilih <strong>Free</strong>.</li>
+  </ol>
+  <div class="note"><strong>Tips</strong>Username akan menjadi alamat website, jadi pilih dengan hati-hati. Buka Gmail di HP agar kode verifikasi mudah dicek; periksa folder Spam atau Promosi bila kode tidak datang. Catat username dan password.</div>
+
+  <h3>Langkah 2: membuat repositori website</h3>
+  <ol class="steps">
+    <li>Klik tanda <strong>+</strong> di kanan atas, pilih <strong>New repository</strong>.</li>
+    <li>Isi nama repositori: <code>username.github.io</code> (ganti <em>username</em> dengan username Anda).</li>
+    <li>Pilih <strong>Public</strong> dan centang <strong>Add a README file</strong>.</li>
+    <li>Klik <strong>Create repository</strong>.</li>
+  </ol>
+  <div class="note warn"><strong>Penting</strong>Nama repositori harus <strong>persis</strong> sama dengan username diikuti <code>.github.io</code>. Salah satu huruf saja, website tidak akan muncul.</div>
+
+  <h3>Langkah 3: membuat halaman utama index.html</h3>
+  <ol class="steps">
+    <li>Di repositori, klik <strong>Add file → Create new file</strong>.</li>
+    <li>Beri nama file <code>index.html</code> (huruf kecil semua).</li>
+    <li>Tempel kode di bawah ini, ganti judul dan isinya, lalu klik <strong>Commit changes</strong>.</li>
+  </ol>
+  <div class="code">
+    <button class="copy" type="button">Salin</button>
+<pre>&lt;!doctype html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Kelas Bu Sari&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Selamat datang!&lt;/h1&gt;
+  &lt;p&gt;Website kelas Fisika.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <h3>Langkah 4: mengaktifkan website</h3>
+  <ol class="steps">
+    <li>Buka <strong>Settings → Pages</strong>.</li>
+    <li>Pada <em>Branch</em>, pilih <strong>main</strong> dan folder <strong>/(root)</strong>, lalu klik <strong>Save</strong>.</li>
+    <li>Tunggu 1–2 menit, lalu buka <code>https://username.github.io</code> di browser atau HP.</li>
+  </ol>
+  <p>Untuk repositori bernama <code>username.github.io</code>, Pages biasanya sudah aktif otomatis; langkah ini memastikan sumbernya cabang <code>main</code>.</p>
+
+  <h3>Kendala yang sering muncul</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Masalah</th><th>Penyebab umum dan solusi</th></tr></thead>
+      <tbody>
+        <tr><td>Error 404</td><td>Nama repositori tidak sama persis, atau file bernama <code>Index.html</code> (huruf besar). Perbaiki, lalu tunggu beberapa menit.</td></tr>
+        <tr><td>Perubahan belum tampil</td><td>GitHub Pages butuh 1–2 menit; browser menyimpan versi lama. Tekan <strong>Ctrl+F5</strong> atau buka di mode penyamaran.</td></tr>
+        <tr><td>Kode verifikasi tidak datang</td><td>Periksa folder Spam/Promosi di Gmail, lalu kirim ulang kode.</td></tr>
+        <tr><td>Lupa password</td><td>Pilih <strong>Forgot password</strong> dan gunakan Gmail yang sama.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SESI 3 ============ -->
+<section id="sesi3">
+  <span class="session">Sesi 3</span>
+  <h2>Web-app dengan bantuan AI</h2>
+
+  <h3>Alur kerja</h3>
+  <ol class="cycle">
+    <li>Ide</li><li>Prompt</li><li>Kode</li><li>Uji</li><li>Perbaiki</li><li>Unggah</li>
+  </ol>
+  <p>Mulailah dari masalah nyata di kelas. Hasil pertama AI jarang sempurna, dan itu normal: siklus <em>prompt → uji → perbaiki</em> adalah siklus STEM itu sendiri. Guru tidak harus menjadi programmer; <strong>peran guru adalah merancang ide dan menguji kebenarannya</strong>.</p>
+  <p>AI yang bisa dipakai: <strong>DeepSeek</strong> (chat.deepseek.com), atau alternatif seperti ChatGPT, Claude, dan Gemini. Prompt yang sama dapat dipakai di semua layanan tersebut.</p>
+
+  <h3>Template prompt</h3>
+  <p>Ganti bagian dalam kurung siku sesuai kebutuhan. Semakin spesifik, semakin baik hasilnya.</p>
+  <div class="code">
+    <button class="copy" type="button">Salin</button>
+<pre>Buatkan web-app dalam SATU file HTML
+(HTML, CSS, dan JavaScript digabung),
+tanpa server dan tanpa instalasi.
+
+Tujuan  : [kuis 10 soal gerak lurus]
+Pengguna: siswa SMA, dipakai di HP
+Fitur   : 1) [...]  2) [...]  3) [...]
+
+Tampilan sederhana dan rapi.
+Semua teks dan komentar kode dalam bahasa Indonesia.</pre>
+  </div>
+
+  <h3>Kiat berinteraksi dengan AI</h3>
+  <ul class="list">
+    <li><strong>Tambah satu fitur per langkah.</strong> Uji dulu sebelum meminta fitur berikutnya.</li>
+    <li><strong>Salin pesan error persis</strong> ke AI, misalnya: "Muncul error ini: ... Tolong perbaiki."</li>
+    <li><strong>Minta penjelasan</strong> kode bagian demi bagian agar Anda memahami cara kerjanya.</li>
+    <li><strong>Simpan versi yang sudah berhasil</strong> sebelum meminta perubahan besar.</li>
+  </ul>
+
+  <h3>Ide web-app untuk berbagai mapel</h3>
+  <div class="cards">
+    <a class="card" href="https://sulungbudi.github.io/undian"><strong>Pengacak kelompok</strong>Bagi siswa ke kelompok acak dari daftar nama.</a>
+    <div class="card"><strong>Kuis interaktif</strong>Skor dan pembahasan muncul otomatis.</div>
+    <div class="card"><strong>Simulasi fisika</strong>Gerak parabola, rangkaian listrik, gelombang.</div>
+    <div class="card"><strong>Kalkulator kimia</strong>Massa molar, pengenceran, stoikiometri.</div>
+    <a class="card" href="fungsi.html"><strong>Grafik fungsi</strong>Geser parameter, amati perubahan grafik.</a>
+    <div class="card"><strong>Timer kelas</strong>Presentasi, diskusi kelompok, kuis cepat.</div>
+  </div>
+
+  <h3>Mengunggah web-app ke GitHub</h3>
+  <ol class="steps">
+    <li>Simpan kode dari AI sebagai file berakhiran <code>.html</code>, misalnya <code>kuis.html</code> (huruf kecil, tanpa spasi).</li>
+    <li>Di repositori: <strong>Add file → Upload files</strong>. Alternatif: <strong>Create new file</strong>, lalu tempel kodenya.</li>
+    <li>Klik <strong>Commit changes</strong>, tunggu 1–2 menit.</li>
+    <li>Buka di <code>https://username.github.io/kuis.html</code>.</li>
+  </ol>
+  <p>Agar beranda menjadi "etalase" kelas, tambahkan tautan ke setiap aplikasi di <code>index.html</code>:</p>
+  <div class="code">
+    <button class="copy" type="button">Salin</button>
+<pre>&lt;ul&gt;
+  &lt;li&gt;&lt;a href="kuis.html"&gt;Kuis Gerak Lurus&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="fungsi.html"&gt;Grafik Fungsi Interaktif&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="pelacak.html"&gt;Pelacak Gerak&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  </div>
+
+  <h3>Memakai AI secara bertanggung jawab</h3>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th scope="row">Periksa kebenaran</th><td>AI bisa salah rumus, satuan, atau konsep dengan nada sangat yakin. Uji web-app dengan soal yang jawabannya sudah diketahui.</td></tr>
+        <tr><th scope="row">Lindungi data siswa</th><td>Jangan tempelkan nama, nilai, atau data pribadi siswa ke AI. Gunakan data contoh.</td></tr>
+        <tr><th scope="row">Jujur soal AI</th><td>Cantumkan "dibuat dengan bantuan AI" pada aplikasi; ini juga contoh baik bagi siswa.</td></tr>
+        <tr><th scope="row">Siapkan cadangan</th><td>Jika DeepSeek sibuk, gunakan ChatGPT, Claude, atau Gemini dengan prompt yang sama.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SESI 4 ============ -->
+<section id="sesi4">
+  <span class="session">Sesi 4</span>
+  <h2>Pelacak gerak dengan webcam</h2>
+
+  <h3>Bagaimana komputer "melihat" gerak</h3>
+  <ol class="steps">
+    <li><strong>Kamera</strong> merekam video, yaitu deretan gambar diam (±30 gambar per detik).</li>
+    <li>Setiap gambar tersusun dari <strong>piksel</strong>; tiap piksel punya nilai merah, hijau, biru (0–255).</li>
+    <li>Pengguna <strong>mengklik benda</strong> untuk menentukan warna target.</li>
+    <li>Program mencari semua piksel yang warnanya mirip target, lalu menghitung <strong>titik pusatnya</strong>.</li>
+    <li>Posisi titik pusat dicatat bersama waktunya, sehingga diperoleh <strong>data posisi terhadap waktu</strong>.</li>
+  </ol>
+  <p>Titik pusat adalah rata-rata posisi seluruh <em>N</em> piksel yang cocok, konsep yang sama dengan pusat massa:</p>
+  <p class="math"><em>x</em> = Σ<em>x</em><sub>i</sub> / <em>N</em>,&nbsp;&nbsp;&nbsp; <em>y</em> = Σ<em>y</em><sub>i</sub> / <em>N</em></p>
+
+  <h3>Membangun pelacak dengan prompt bertahap</h3>
+  <p>Jangan meminta semuanya dalam satu prompt. Bangun bertahap dan uji setiap tahap.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tahap</th><th>Contoh prompt</th></tr></thead>
+      <tbody>
+        <tr><td>1. Tampilkan webcam</td><td><em>"Buat halaman HTML yang menampilkan video webcam di sebuah canvas."</em></td></tr>
+        <tr><td>2. Lacak warna</td><td><em>"Saat saya klik benda, simpan warnanya dan tandai posisi benda itu."</em></td></tr>
+        <tr><td>3. Rekam data</td><td><em>"Tambah tombol Rekam: catat waktu dan posisi, tampilkan grafik y terhadap t."</em></td></tr>
+        <tr><td>4. Kalibrasi</td><td><em>"Ubah piksel ke meter: klik dua ujung penggaris lalu masukkan panjangnya."</em></td></tr>
+        <tr><td>5. Analisis</td><td><em>"Hitung percepatan dengan fit kuadratik dan sediakan unduhan CSV."</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn"><strong>Kamera butuh HTTPS</strong>Browser hanya mengizinkan akses kamera di alamat aman. Jika kamera tidak mau menyala saat file dibuka langsung dari komputer, unggah dulu ke GitHub Pages lalu buka dari alamat <code>https://username.github.io/...</code>.</div>
+
+  <h3>Eksperimen: mengukur percepatan gerak jatuh</h3>
+  <p><strong>Persiapan:</strong></p>
+  <ul class="list">
+    <li>Kamera diam (tripod atau tumpukan buku), menghadap tegak lurus bidang gerak.</li>
+    <li>Latar polos dan pencahayaan terang serta merata.</li>
+    <li>Bola berwarna mencolok (merah, hijau neon, atau biru).</li>
+    <li>Penggaris 30 cm di bidang gerak untuk kalibrasi.</li>
+  </ul>
+  <p><strong>Langkah:</strong> pilih warna bola, kalibrasi dengan penggaris, tekan Rekam, jatuhkan bola dari ±1 m, lalu tekan Stop.</p>
+  <p><strong>Analisis:</strong> grafik <em>y</em>(<em>t</em>) berbentuk parabola. Dengan fit kuadratik</p>
+  <p class="math"><em>y</em> = <em>a</em> + <em>bt</em> + <em>ct</em><sup>2</sup> &nbsp;⇒&nbsp; percepatan = 2<em>c</em></p>
+  <p>Hasilnya mendekati −9,8 m/s², tetapi hampir tidak pernah tepat. <strong>Diskusikan dengan siswa: mengapa?</strong> Inilah momen sains yang sesungguhnya. Sebagai gambaran, bola yang jatuh 1 m hanya butuh ±0,45 s, sehingga pada 30 fps hanya terekam ±14 titik data.</p>
+
+  <h3>Batasan yang perlu dipahami</h3>
+  <ul class="list">
+    <li><strong>Frame rate ±30 fps:</strong> gerak cepat menjadi kabur dan titik data sedikit.</li>
+    <li><strong>Pencahayaan</strong> mengubah warna benda yang terlihat kamera.</li>
+    <li><strong>Perspektif:</strong> benda harus bergerak sejajar bidang kamera; benda yang mendekat/menjauh membuat kalibrasi tidak berlaku.</li>
+    <li><strong>Ketelitian kalibrasi</strong> menentukan ketelitian hasil.</li>
+  </ul>
+  <p>Batasan ini bukan kelemahan yang perlu disembunyikan, melainkan bahan diskusi tentang ketidakpastian pengukuran.</p>
+
+  <h3>Ide eksperimen lanjutan</h3>
+  <div class="cards">
+    <div class="card"><strong>Fisika</strong>Periode bandul, lintasan parabola, GLB/GLBB troli di bidang miring, osilasi pegas dan redamannya.</div>
+    <div class="card"><strong>Kimia</strong>Perubahan warna larutan pada titrasi atau laju reaksi.</div>
+    <div class="card"><strong>Biologi</strong>Pergerakan organisme kecil atau pertumbuhan tanaman (time-lapse).</div>
+  </div>
+</section>
+
+<!-- ============ CONTOH ============ -->
+<section id="contoh">
+  <span class="session">Contoh</span>
+  <h2>Contoh web-app</h2>
+  <p>Dua contoh web-app berikut dibuat dengan bantuan AI dan dapat dibuka, dipelajari, serta dimodifikasi:</p>
+  <div class="cards">
+    <a class="card" href="https://sulungbudi.github.io/Medan/tracker.html"><strong>Pelacak Gerak</strong>Lacak benda berwarna dengan webcam, kalibrasi, rekam, grafik, fit kuadratik, unduh CSV.</a>
+    <a class="card" href="https://sulungbudi.github.io/Medan/fungsi.html"><strong>Grafik Fungsi Interaktif</strong>Linear, kuadrat, sinus, eksponen, logaritma, ReLU, dan fungsi bebas dengan parameter yang dapat digeser.</a>
+  </div>
+
+  <h3>Catatan tentang Grafik Fungsi Interaktif</h3>
+  <ul class="list">
+    <li>Tombol <strong>▶</strong> pada tiap parameter menganimasikan parameter tersebut.</li>
+    <li><strong>Simpan sebagai pembanding</strong> menampilkan grafik sebelumnya sebagai garis putus-putus.</li>
+    <li>Pada <strong>fungsi bebas</strong>, gunakan tanda <code>*</code> untuk perkalian dan <code>^</code> untuk pangkat. Tersedia <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>sqrt</code>, <code>abs</code>, <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>max</code>, <code>min</code>, <code>pi</code>, dan <code>ReLU</code>. Boleh ditulis dengan awalan, misalnya <code>y = ReLU(x)</code>.</li>
+    <li><strong>ReLU</strong>(<em>z</em>) = max(0; <em>z</em>) adalah fungsi aktivasi pada jaringan saraf tiruan. Coba <code>ReLU(a*x + b) - ReLU(c*x + d)</code>: beberapa ReLU yang dijumlahkan dapat membentuk kurva yang rumit dari potongan garis lurus, prinsip yang dipakai AI.</li>
+  </ul>
+</section>
+
+<!-- ============ ISTILAH ============ -->
+<section id="istilah">
+  <span class="session">Referensi</span>
+  <h2>Daftar istilah</h2>
+  <dl>
+    <dt>HTML, CSS, JavaScript</dt><dd>Tiga bahasa penyusun halaman web: isi (HTML), tampilan (CSS), dan perilaku/logika (JavaScript).</dd>
+    <dt>Repositori</dt><dd>Folder proyek di GitHub yang menyimpan file beserta riwayat perubahannya.</dd>
+    <dt>Commit</dt><dd>Menyimpan perubahan ke repositori, disertai catatan singkat.</dd>
+    <dt>GitHub Pages</dt><dd>Layanan GitHub untuk menayangkan isi repositori sebagai website.</dd>
+    <dt>HTTPS</dt><dd>Protokol web yang aman; wajib agar browser mengizinkan akses kamera.</dd>
+    <dt>Prompt</dt><dd>Instruksi atau pertanyaan yang diberikan kepada AI.</dd>
+    <dt>Piksel</dt><dd>Titik terkecil penyusun gambar digital, masing-masing dengan nilai warna RGB.</dd>
+    <dt>fps (frame per second)</dt><dd>Jumlah gambar yang direkam kamera setiap detik.</dd>
+    <dt>Kalibrasi</dt><dd>Menghubungkan satuan alat ukur (piksel) dengan satuan fisika (meter).</dd>
+    <dt>Fit kuadratik</dt><dd>Mencari persamaan parabola yang paling cocok dengan data.</dd>
+    <dt>CSV</dt><dd>Format tabel teks sederhana yang bisa dibuka di Excel, Google Sheets, atau Python.</dd>
+    <dt>ReLU</dt><dd>Rectified Linear Unit, max(0; <em>z</em>): fungsi aktivasi yang banyak dipakai di jaringan saraf tiruan.</dd>
+  </dl>
+</section>
+
+<!-- ============ PENUTUP ============ -->
+<section id="penutup">
+  <span class="session">Penutup</span>
+  <h2>Tindak lanjut</h2>
+  <div class="note"><strong>Tantangan minggu ini</strong>
+    <ol class="steps">
+      <li>Buat satu web-app untuk mata pelajaran Anda dengan bantuan AI.</li>
+      <li>Unggah ke <code>username.github.io</code> dan tambahkan tautannya di beranda.</li>
+      <li>Bagikan link-nya di grup pelatihan, lalu coba web-app buatan rekan lain.</li>
+    </ol>
+  </div>
+  <p>Pertanyaan dan diskusi lanjutan dapat dikirim ke <a href="mailto:janto@unpar.ac.id">janto@unpar.ac.id</a>.</p>
+  <h3><a href="https://docs.google.com/presentation/d/1-ynMCAlsgsh70PoD2XqGevcTPB9a5LhT/edit?usp=sharing&amp;ouid=100893947069228302118&amp;rtpof=true&amp;sd=true">Materi Presentasi</a></h3>
+</section>
+
+<footer>
+  Janto V. Sulungbudi · Fisika Universitas Katolik Parahyangan · <a href="mailto:janto@unpar.ac.id">janto@unpar.ac.id</a>
+</footer>
+
+</main>
+
+<script>
+// Tombol "Salin" pada blok kode
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var teks = btn.parentElement.querySelector('pre').innerText;
+    var selesai = function(){
+      btn.textContent = 'Tersalin';
+      setTimeout(function(){ btn.textContent = 'Salin'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(teks).then(selesai, function(){ btn.textContent = 'Gagal'; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = teks; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); selesai(); } catch(e) { btn.textContent = 'Gagal'; }
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
